@@ -60,10 +60,33 @@ spendwise-be/
    cp .env.example .env
    ```
    
-   Update the `.env` file with your configuration:
-   - Database URL
-   - Secret key (use a strong random key in production)
-   - Other settings as needed
+   **⚠️ IMPORTANT: All credentials must be set in `.env` file. No hardcoded credentials in code.**
+   
+   Update the `.env` file with your **REQUIRED** credentials:
+   
+   **Required - Security:**
+   - `SECRET_KEY` - Secret key for JWT tokens (use a strong random key in production)
+     ```env
+     SECRET_KEY=your-very-secure-random-secret-key-here
+     ```
+   
+   **Required - Database Configuration (choose ONE option):**
+   
+   - **Option 1 (Recommended):** Full `DATABASE_URL`
+     ```env
+     DATABASE_URL=postgresql://username:password@localhost:5432/spendwise
+     ```
+   
+   - **Option 2:** Individual database credentials
+     ```env
+     DB_HOST=localhost
+     DB_PORT=5432
+     DB_USER=postgres
+     DB_PASSWORD=your_database_password
+     DB_NAME=spendwise
+     ```
+   
+   The application will validate that all required credentials are present on startup.
 
 3. **Test database connection:**
    ```bash
@@ -98,13 +121,44 @@ spendwise-be/
 
 ## Environment Variables
 
-See `.env.example` for all available configuration options.
+**⚠️ All credentials are loaded from `.env` file. No hardcoded credentials in the codebase.**
 
-### Required:
-- `DATABASE_URL` - PostgreSQL connection string
-- `SECRET_KEY` - Secret key for JWT tokens
+See `.env.example` for a complete template with all available options.
+
+### Required Credentials:
+
+1. **`SECRET_KEY`** (Required)
+   - Secret key for JWT token signing
+   - Must be a strong, random string in production
+   - Example: Generate with: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+
+2. **Database Configuration** (Required - choose ONE option):
+
+   **Option 1 (Recommended):** `DATABASE_URL`
+   - Full PostgreSQL connection string
+   - Format: `postgresql://username:password@host:port/database`
+   - Example: `postgresql://postgres:mypassword@localhost:5432/spendwise`
+   - Special characters in password are automatically URL-encoded
+   
+   **Option 2:** Individual database credentials
+   - `DB_HOST` - Database host (required if DATABASE_URL not set)
+   - `DB_PORT` - Database port (default: 5432)
+   - `DB_USER` - Database username (required if DATABASE_URL not set)
+   - `DB_PASSWORD` - Database password (required if DATABASE_URL not set)
+   - `DB_NAME` - Database name (required if DATABASE_URL not set)
+   - `DB_DRIVER` - Database driver (default: postgresql)
+
+**Note:** 
+- If `DATABASE_URL` is set, it takes precedence over individual credentials
+- If `DATABASE_URL` is not set, ALL individual credentials (DB_HOST, DB_USER, DB_PASSWORD, DB_NAME) must be provided
+- The application validates all required credentials on startup and will show clear error messages if any are missing
 
 ### Optional:
+- `APP_NAME` - Application name (default: "SpendWise API")
+- `APP_VERSION` - Application version (default: "1.0.0")
+- `DEBUG` - Debug mode (default: False)
+- `ACCESS_TOKEN_EXPIRE_MINUTES` - JWT token expiration in minutes (default: 60)
+- `CORS_ORIGINS` - CORS allowed origins (default: ["*"])
 - `AI_API_KEY` - For future AI integration
 - `AI_MODEL` - AI model to use
 - `AI_ENABLED` - Enable/disable AI features
