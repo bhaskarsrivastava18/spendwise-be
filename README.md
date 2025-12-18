@@ -184,9 +184,22 @@ The project follows these best practices:
 - Service layer for business logic
 - API versioning for future compatibility
 
+## Database Tables
+
+**Automatic Table Creation:**
+- Database tables are automatically created on application startup if they don't exist
+- This happens when you run the application - no manual setup required
+- The `init_db()` function creates all tables defined in your models
+- Safe to run multiple times - only creates missing tables
+
+**For Production:**
+- While automatic table creation works for development, consider using Alembic migrations for production
+- Alembic provides better version control and migration management
+- To disable auto-creation, comment out the `init_db()` call in `app/main.py`
+
 ## Notes
 
-- Database tables are not auto-created. Use Alembic for migrations in production.
-- Update `SECRET_KEY` in production with a strong random key.
-- Configure CORS origins properly for production.
+- Update `SECRET_KEY` in production with a strong random key
+- Configure CORS origins properly for production
+- Database tables are automatically created on startup (development mode)
 
