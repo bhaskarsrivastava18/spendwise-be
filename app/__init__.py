@@ -1,0 +1,4 @@
+"""
+SpendWise Backend Application
+"""
+

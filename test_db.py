@@ -1,7 +1,11 @@
-from core.database import engine
+"""
+Test database connection
+"""
+from app.core.database import engine
+
 try:
-    conn=engine.connect()
-    print("Engine connected successfully")
+    conn = engine.connect()
+    print("✓ Database connection successful")
     conn.close()
 except Exception as e:
-    print("Connection failed",e)
+    print(f"✗ Database connection failed: {e}")
